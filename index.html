@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Game Master V2.2 — Ultimate Collection</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* --- THEME STYLES --- */
+    :root {
+      --bg-dark: #2c3e50; --bg-panel: #34495e;
+      --primary: #8e44ad; --accent: #2ecc71; 
+      --math: #0984e3;    /* Toán học */
+      --mystery: #6c5ce7; /* Bí ẩn */
+      --sport: #27ae60;   /* Thể thao (Mới) */
+      --voxel: #e67e22;   /* Minecraft (Mới) */
+      --luck: #f1c40f;    /* May mắn (Mới) */
+      --text-light: #ecf0f1; --text-dim: #bdc3c7; --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Nunito', sans-serif; background: var(--bg-dark); color: var(--text-light); margin: 0; padding: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.1) 1px, transparent 1px); background-size: 20px 20px;
+    }
+    .wrap { max-width: 1250px; margin: 30px auto; padding: 0 20px; }
+    
+    header {
+      background: linear-gradient(135deg, #2c3e50, #000); padding: 24px; border-radius: var(--radius);
+      display: flex; gap: 20px; align-items: center; border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5); margin-bottom: 24px;
+    }
+    .logo-box { width: 70px; height: 70px; background: linear-gradient(45deg, #e74c3c, #f1c40f); color: #fff; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 32px; box-shadow: 0 4px 15px rgba(231, 76, 60, 0.4); text-shadow: 2px 2px 0px rgba(0,0,0,0.2); }
+    header h1 { margin: 0; font-size: 28px; text-transform: uppercase; letter-spacing: 1px; background: linear-gradient(to right, #fff, #bdc3c7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    header p { margin: 4px 0 0; color: var(--text-dim); }
+    
+    .grid { display: grid; grid-template-columns: 1fr 480px; gap: 24px; }
+    .card { background: var(--bg-panel); border-radius: var(--radius); padding: 24px; border: 1px solid #4a69bd; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+    
+    .template-section-title { font-size: 12px; font-weight: 800; color: #7f8c8d; margin: 20px 0 8px; text-transform: uppercase; letter-spacing: 1px; }
+    .template-group { display: flex; flex-wrap: wrap; gap: 10px; }
+    .tmpl { padding: 10px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 13px; border-bottom: 4px solid rgba(0,0,0,0.2); transition: all 0.1s; display: flex; align-items: center; gap: 8px; color: white; }
+    .tmpl:active { transform: translateY(4px); border-bottom: 0; margin-bottom: 4px; }
+    
+    /* Màu sắc từng loại */
+    .tmpl.new-sport { background: var(--sport); border-bottom-color: #219150; }
+    .tmpl.new-voxel { background: var(--voxel); border-bottom-color: #d35400; }
+    .tmpl.new-luck { background: var(--luck); color: #2c3e50; border-bottom-color: #f39c12; }
+    .tmpl.math { background: var(--math); border-bottom-color: #0652dd; }
+    .tmpl.mystery { background: var(--mystery); border-bottom-color: #4834d4; }
+    .tmpl.gen { background: #4b6584; border-bottom-color: #303f53; }
+
+    label { display: block; font-weight: 700; margin: 18px 0 8px; color: #74b9ff; text-transform: uppercase; font-size: 13px; letter-spacing: 0.5px; }
+    input[type=text], textarea, select { width: 100%; background: #2c3e50; border: 2px solid #576574; color: white; padding: 12px; border-radius: 8px; font-family: inherit; font-size: 15px; }
+    input[type=text]:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); background: #233240; }
+    textarea { min-height: 120px; resize: vertical; }
+    
+    .checkbox-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; background: rgba(0,0,0,0.2); padding: 15px; border-radius: 8px; }
+    .cb-item { display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 14px; }
+    .cb-item input { accent-color: var(--accent); width: 18px; height: 18px; }
+    
+    .btn-row { display: flex; gap: 12px; margin-top: 24px; }
+    .btn { flex: 1; padding: 15px; border: none; border-radius: 8px; font-weight: 800; cursor: pointer; font-size: 16px; text-transform: uppercase; display: flex; align-items: center; justify-content: center; gap: 10px; color: white; transition: 0.1s; }
+    .btn-primary { background: linear-gradient(to bottom, #2ecc71, #27ae60); border-bottom: 4px solid #1e8449; text-shadow: 0 1px 2px rgba(0,0,0,0.3); }
+    .btn-primary:active { transform: translateY(4px); border-bottom: 0; }
+    .btn-ghost { background: transparent; border: 2px solid #7f8c8d; color: #bdc3c7; }
+    .btn-ghost:hover { border-color: white; color: white; }
+    
+    .preview-box { background: #1e272e; color: #00d2d3; font-family: 'Consolas', monospace; padding: 20px; border-radius: 8px; height: 500px; overflow-y: auto; font-size: 13px; line-height: 1.6; white-space: pre-wrap; border: 1px solid #576574; }
+    .status-bar { margin-bottom: 12px; font-size: 12px; font-weight: 700; color: var(--accent); text-transform: uppercase; display: flex; justify-content: space-between; }
+    .trigger-badge { display: inline-block; background: var(--accent); color: #2c3e50; padding: 4px 10px; border-radius: 4px; font-weight: 800; margin-right: 8px; }
+    
+    footer { text-align: center; margin-top: 40px; color: var(--text-dim); font-size: 13px; padding-bottom: 20px;}
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+    <header>
+      <div class="logo-box">GM</div>
+      <div>
+        <h1>Game Master V2.2 — Ultimate Collection</h1>
+        <p>Kho game giáo dục đa dạng & Trực quan. Tác giả: <strong>Thầy Vũ Tiến Lực NHC</strong>.</p>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        
+        <label style="margin-top:0">1. CHỌN MẪU GAME (VISUAL ASSETS)</label>
+        
+        <div class="template-section-title">🔥 HOT & MỚI CẬP NHẬT</div>
+        <div class="template-group">
+           <div class="tmpl new-sport" onclick="applyTemplate('soccer')">⚽ Sân Cỏ Trí Tuệ (Penalty)</div>
+           <div class="tmpl new-voxel" onclick="applyTemplate('minecraft')">🧊 Thành Phố Hình Khối (3D)</div>
+           <div class="tmpl new-luck" onclick="applyTemplate('wheel')">🎡 Vòng Quay Vô Cực</div>
+           <div class="tmpl mystery" onclick="applyTemplate('cryptex')">🔐 Mật mã Da Vinci</div>
+           <div class="tmpl mystery" onclick="applyTemplate('secret_door')">🚪 Ô Cửa Bí Mật</div>
+        </div>
+
+        <div class="template-section-title">🔢 GAME TOÁN HỌC</div>
+        <div class="template-group">
+          <div class="tmpl math" onclick="applyTemplate('math_auction')">📈 Đấu giá Toán học</div>
+          <div class="tmpl math" onclick="applyTemplate('graph_battleship')">🚢 Battleship Hàm số</div>
+          <div class="tmpl math" onclick="applyTemplate('vector_hunt')">🏹 Thợ săn Vector</div>
+        </div>
+
+        <div class="template-section-title">🎲 GAME PHỔ BIẾN</div>
+        <div class="template-group">
+          <div class="tmpl gen" onclick="applyTemplate('board_game')">🎲 Board Game</div>
+          <div class="tmpl gen" onclick="applyTemplate('card_game')">🃏 Card Game</div>
+        </div>
+
+        <hr style="border: 0; border-top: 2px dashed rgba(255,255,255,0.1); margin: 24px 0;">
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div>
+            <label>2. Vai trò (Role)</label>
+            <input type="text" id="role" value="Họa sĩ Game Giáo dục & GV Toán" />
+          </div>
+          <div>
+            <label>3. Đối tượng (Players)</label>
+            <input type="text" id="audience" value="Học sinh THPT" />
+          </div>
+        </div>
+
+        <label>4. Cốt truyện / Bối cảnh (Theme)</label>
+        <input type="text" id="theme" value="Sân vận động rực lửa trong trận chung kết" />
+
+        <label>5. Nội dung Toán học (Math Content)</label>
+        <textarea id="content" placeholder="Ví dụ: Tính thể tích khối đa diện, Trắc nghiệm Đạo hàm..."></textarea>
+        
+        <label>6. Mục tiêu Hình ảnh (Visual Goal)</label>
+        <input type="text" id="goal" value="Vẽ khung thành với 4 góc sút tương ứng 4 đáp án A, B, C, D" />
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div>
+             <label>7. Phong cách đồ họa (Art Style)</label>
+             <select id="style">
+               <option value="Voxel Art (Minecraft Style)">Voxel Art (Minecraft Style)</option>
+               <option value="Realistic 3D">Realistic 3D (Chân thực)</option>
+               <option value="Cyberpunk / Neon">Cyberpunk / Neon</option>
+               <option value="Fantasy / Magic">Fantasy (Phép thuật)</option>
+               <option value="Cartoon / Vibrant">Cartoon (Hoạt hình tươi sáng)</option>
+               <option value="Blueprint">Blueprint (Bản vẽ kỹ thuật)</option>
+             </select>
+          </div>
+          <div>
+            <label>8. Đầu ra (Output)</label>
+            <select id="output">
+              <option value="Game Assets Image">Hình ảnh Tài nguyên Game (Mặc định)</option>
+              <option value="Slide Concept">Slide giới thiệu Game (16:9)</option>
+              <option value="Worksheet Game">Phiếu học tập (In ấn)</option>
+            </select>
+          </div>
+        </div>
+
+        <label>9. Chi tiết hình ảnh (Visual Elements)</label>
+        <div class="checkbox-grid">
+          <label class="cb-item"><input type="checkbox" id="chkMath" checked> <span>Ký hiệu Toán/Số học</span></label>
+          <label class="cb-item"><input type="checkbox" id="chkItem" checked> <span>Vật phẩm/Nút bấm/Thẻ</span></label>
+          <label class="cb-item"><input type="checkbox" id="chkEnv" checked> <span>Môi trường/Bối cảnh 3D</span></label>
+          <label class="cb-item"><input type="checkbox" id="chkChar"> <span>Nhân vật minh họa</span></label>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="genBtn">🎨 TẠO PROMPT NGAY</button>
+          <button class="btn btn-ghost" id="resetBtn">🔄 RESET</button>
+        </div>
+
+      </section>
+
+      <aside class="card">
+        <label>TERMINAL (OUTPUT)</label>
+        <div class="status-bar">
+          <span id="triggerStatusBox">SYSTEM READY...</span>
+          <span style="opacity:0.5">V2.2</span>
+        </div>
+        <textarea id="preview" class="preview-box" readonly></textarea>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="copyBtn" style="background: #0984e3;">📋 COPY</button>
+          <button class="btn btn-ghost" id="downloadBtn">⬇️ SAVE</button>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    const authorSignature = "Tác giả: Thầy Vũ Tiến Lực NHC";
+    
+    const templates = {
+      // --- CÁC GAME MỚI ---
+      soccer: {
+        role: "Họa sĩ Game Thể thao", audience: "Học sinh Nam/Nữ",
+        theme: "Sân vận động World Cup cuồng nhiệt",
+        goal: "Vẽ khung cảnh sút phạt đền (Penalty). Khung thành chia làm 4 góc có treo bảng A, B, C, D.",
+        content: "Trắc nghiệm nhanh: Chọn góc sút đúng là chọn đáp án đúng.",
+        style: "Realistic 3D", output: "Slide Concept",
+        visuals: {math: true, item: false, env: true, char: true}
+      },
+      minecraft: {
+        role: "Họa sĩ Voxel Art (Minecraft)", audience: "Học sinh Lớp 11/12 (Hình không gian)",
+        theme: "Thế giới của các khối vuông (Block World)",
+        goal: "Vẽ một kiến trúc phức tạp được xây từ các khối lập phương để học sinh tính thể tích/diện tích.",
+        content: "Hình học không gian: Khối đa diện, Tỉ số thể tích.",
+        style: "Voxel Art (Minecraft Style)", output: "Game Assets Image",
+        visuals: {math: false, item: true, env: true, char: true}
+      },
+      wheel: {
+        role: "Thiết kế UI Game Show", audience: "Cả lớp",
+        theme: "Vòng quay may mắn rực rỡ (Spin the Wheel)",
+        goal: "Vẽ một vòng quay (Wheel) nhiều màu sắc, chia thành các ô chứa phần thưởng hoặc câu hỏi.",
+        content: "Các ô: +1 Điểm, Mất lượt, x2 Điểm, Giải toán nhanh.",
+        style: "Cartoon / Vibrant", output: "Game Assets Image",
+        visuals: {math: true, item: true, env: false, char: false}
+      },
+      cryptex: {
+        role: "Họa sĩ 3D Concept", audience: "Học sinh Lớp 10/12",
+        theme: "Mật mã Da Vinci bí ẩn",
+        goal: "Vẽ cận cảnh một thiết bị Cryptex (ống mật mã) với các vòng số xoay được.",
+        content: "Mật mã là nghiệm của phương trình hoặc các hằng số toán học.",
+        style: "Realistic 3D", output: "Game Assets Image",
+        visuals: {math: true, item: true, env: false, char: false}
+      },
+
+      // --- CÁC GAME CŨ GIỮ NGUYÊN ---
+      secret_door: { role: "Họa sĩ Concept", audience: "Học sinh", theme: "Hành lang bí ẩn", goal: "Vẽ 6 ô cửa phép thuật.", content: "Ôn tập chương.", style: "Fantasy / Magic", output: "Slide Concept", visuals: {math: true, item: true, env: true, char: false} },
+      math_auction: { role: "Designer UI", audience: "Học sinh", theme: "Sàn đấu giá tương lai", goal: "Vẽ thẻ tiền ảo và bảng đấu giá.", content: "Tiền tệ Pi.", style: "Sci-fi HUD", output: "Game Assets Image", visuals: {math: true, item: true, env: false, char: false} },
+      graph_battleship: { role: "Họa sĩ Digital", audience: "Học sinh", theme: "Radar không gian", goal: "Vẽ lưới tọa độ và tàu chiến.", content: "Hàm số.", style: "Blueprint", output: "Worksheet Game", visuals: {math: true, item: false, env: true, char: false} },
+      vector_hunt: { role: "Cartographer", audience: "Học sinh", theme: "Bản đồ kho báu", goal: "Vẽ bản đồ và vector chỉ hướng.", content: "Vector.", style: "Fantasy / Magic", output: "Game Assets Image", visuals: {math: true, item: true, env: true, char: false} },
+      board_game: { role: "Designer", audience: "Học sinh", theme: "Đường đua", goal: "Vẽ bàn cờ Boardgame.", content: "Câu hỏi.", style: "Cartoon / Vibrant", output: "Game Assets Image", visuals: {math: false, item: true, env: true, char: true} },
+      card_game: { role: "Artist TCG", audience: "Học sinh", theme: "Đấu trường toán học", goal: "Vẽ thẻ bài nhân vật toán học.", content: "Pythagoras, Thales.", style: "Fantasy / Magic", output: "Game Assets Image", visuals: {math: true, item: true, env: false, char: true} }
+    };
+
+    // --- LOGIC ---
+    const el = (id) => document.getElementById(id);
+    const inputs = {
+      role: el('role'), audience: el('audience'), theme: el('theme'), content: el('content'),
+      goal: el('goal'), style: el('style'), output: el('output'), preview: el('preview'),
+      triggerStatusBox: el('triggerStatusBox'),
+      chkMath: el('chkMath'), chkItem: el('chkItem'), chkEnv: el('chkEnv'), chkChar: el('chkChar')
+    };
+
+    function applyTemplate(key) {
+      const t = templates[key];
+      if (!t) return;
+      inputs.role.value = t.role;
+      inputs.audience.value = t.audience;
+      inputs.theme.value = t.theme;
+      inputs.goal.value = t.goal;
+      inputs.content.value = t.content;
+      setSelect(inputs.style, t.style);
+      setSelect(inputs.output, t.output);
+      inputs.chkMath.checked = t.visuals.math;
+      inputs.chkItem.checked = t.visuals.item;
+      inputs.chkEnv.checked = t.visuals.env;
+      inputs.chkChar.checked = t.visuals.char;
+      generatePrompt();
+    }
+
+    function setSelect(selectEl, val) {
+      for (let i=0; i<selectEl.options.length; i++) {
+        if(selectEl.options[i].value.includes(val)) { selectEl.selectedIndex = i; break; }
+      }
+    }
+
+    function generatePrompt() {
+      const { role, audience, theme, content, goal, style, output } = inputs;
+      const visuals = { math: inputs.chkMath.checked, item: inputs.chkItem.checked, env: inputs.chkEnv.checked, char: inputs.chkChar.checked };
+
+      let trigger = "";
+      const outVal = output.value;
+      
+      if (outVal === "Game Assets Image") {
+        trigger = "**[YÊU CẦU TẠO ẢNH GAME ASSET]** Hãy đóng vai Họa sĩ Game, vẽ các tài nguyên (thẻ bài, vật phẩm, icon) tách nền hoặc trên nền đơn giản.";
+        inputs.triggerStatusBox.innerHTML = "<span class='trigger-badge'>🎨 ASSETS</span> Tạo tài nguyên game.";
+      } else if (outVal === "Slide Concept") {
+        trigger = "**[YÊU CẦU TẠO ẢNH SLIDE]** Hãy đóng vai Concept Artist, vẽ một hình ảnh ngang (16:9) làm hình nền (background) cho trò chơi trình chiếu.";
+        inputs.triggerStatusBox.innerHTML = "<span class='trigger-badge'>🖥️ SLIDE</span> Tạo hình nền game.";
+      } else if (outVal === "Worksheet Game") {
+        trigger = "**[YÊU CẦU TẠO ẢNH WORKSHEET]** Hãy vẽ một phiếu học tập dưới dạng trò chơi (Gamified Worksheet) bố cục A4.";
+        inputs.triggerStatusBox.innerHTML = "<span class='trigger-badge'>📄 WORKSHEET</span> Tạo phiếu in ấn.";
+      }
+
+      let p = [];
+      p.push(trigger);
+      p.push("");
+      p.push(authorSignature);
+      p.push("--- VISUAL DESIGN BRIEF ---");
+      p.push(`**VAI TRÒ:** ${role.value}`);
+      p.push(`**CHỦ ĐỀ (THEME):** ${theme.value}`);
+      p.push(`**ĐỐI TƯỢNG:** ${audience.value}`);
+      p.push(`**MÔ TẢ HÌNH ẢNH CẦN VẼ:** ${goal.value}`);
+      p.push("");
+      p.push("--- NỘI DUNG LỒNG GHÉP ---");
+      p.push(content.value.trim() ? content.value : "[Chưa nhập nội dung]");
+      p.push("");
+      p.push("--- PHONG CÁCH & CHI TIẾT ---");
+      p.push(`**ART STYLE:** ${style.value}`);
+      
+      p.push("**CHI TIẾT CẦN CÓ:**");
+      if(visuals.math) p.push("- Có các con số, công thức toán học hoặc ký hiệu hình học được tích hợp vào thiết kế.");
+      if(visuals.item) p.push("- Vẽ rõ các vật phẩm, thẻ bài, nút bấm, hoặc giao diện người dùng (UI).");
+      if(visuals.env) p.push("- Chú trọng bối cảnh môi trường, ánh sáng, đổ bóng để tạo không gian 3D.");
+      if(visuals.char) p.push("- Có nhân vật minh họa phù hợp với theme.");
+
+      inputs.preview.value = p.join("\n");
+    }
+
+    document.getElementById('genBtn').addEventListener('click', generatePrompt);
+    document.getElementById('resetBtn').addEventListener('click', () => { inputs.content.value=''; applyTemplate('soccer'); });
+    document.getElementById('copyBtn').addEventListener('click', () => { inputs.preview.select(); navigator.clipboard.writeText(inputs.preview.value); });
+    document.getElementById('downloadBtn').addEventListener('click', () => {
+      const b = new Blob([inputs.preview.value],{type:'text/plain'});
+      const a = document.createElement('a'); a.href=URL.createObjectURL(b); a.download='Game_Prompt.txt'; a.click();
+    });
+    
+    [inputs.style, inputs.output, inputs.chkMath, inputs.chkItem, inputs.chkEnv, inputs.chkChar].forEach(el=>el.addEventListener('change', generatePrompt));
+
+    applyTemplate('soccer');
+  </script>
+</body>
+</html>
